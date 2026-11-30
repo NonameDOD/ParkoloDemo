@@ -6,8 +6,7 @@ export default function LandingMenu() {
       <img src="/logo.png" alt="Logo" className="h-9 w-auto sm:h-12" />
 
       <div className="relative">
-        <p className="w-fit rounded-lg border border-dpd-red bg-dpd-red px-3 py-2 text-center font-bold text-white shadow-md shadow-black/25 transition-all hover:bg-white hover:text-dpd-red hover:shadow-lg hover:shadow-black/25">Login</p>
-        
+        <img src="/login.png" alt="Login" className="w-fit rounded-lg border border-dpd-red bg-dpd-red px-3 py-2 text-center text-white shadow-md shadow-black/25 transition-all hover:bg-white hover:text-dpd-red hover:shadow-lg hover:shadow-black/25" />
       </div>
     </header>
   );

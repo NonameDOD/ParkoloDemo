@@ -23,7 +23,7 @@
 .dark {
   --surface: var(--color-dpd-black);
   --surface-alt: var(--color-dpd-mid-grey);
-  --text: var(--color-dpd-light);
+  --text: var(--color-dpd-light-grey);
   --text-muted: var(--color-dpd-warm-grey);
   --border: var(--color-dpd-mid-grey);
   color-scheme: dark;

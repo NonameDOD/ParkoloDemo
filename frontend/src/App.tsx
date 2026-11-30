@@ -3,13 +3,22 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import MainLayout from "./layouts/MainLayout";
 import ParkoloProvider from "./contexts/ParkoloContext";
 import ParkolokPage from "./pages/ParkolokPage";
+import LandingPage from "./pages/LandingPage";
+import LandingLayout from "./layouts/LandingLayout";
+import AdminPage from "./pages/AdminPage";
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    element: <LandingLayout />,  
+    children: [
+      { path: "/", element: <LandingPage /> },
+    ],
+  },
+  {
     element: <MainLayout />,
     children: [
-      { index: true, element: <ParkolokPage /> },
+      { path: "/parkolok", element: <ParkolokPage /> },
+      { path: "/admin", element: <AdminPage/> },
     ],
   },
 ]);

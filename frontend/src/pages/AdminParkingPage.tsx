@@ -2,11 +2,6 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import SearchBar from "../components/SearchBar.tsx";
 import { useMediaQuery } from "../hooks/useMediaQuery.ts";
-import {
-  UserIcon,
-  ParkingIcon,
-  ArrowIcon,
-} from "../components/svgIcons/Icons.tsx";
 import { useNavigate } from "react-router";
 
 function AdminUsersPage() {
@@ -34,7 +29,13 @@ function AdminUsersPage() {
           <div className="flex w-full flex-col gap-2.5 @md:flex-row @md:items-stretch">
             <SearchBar />
           </div>
-          <Tablazat />
+          <button
+          type="button"
+          onClick={() => setModalOpen(true)}
+          className="shrink-0 cursor-pointer rounded-lg border border-transparent text-white bg-dpd-red px-4 py-2 transition-all hover:border-dpd-red hover:bg-surface hover:text-dpd-red hover:text-shadow-none dark:text-white dark:hover:bg-white dark:hover:text-dpd-red"
+        >
+          Új parkoló létrehozása
+        </button>
         </div>
       </article>
     </div>
@@ -54,18 +55,21 @@ function Nav() {
           Foglalások
         </button>
         <button
-          onClick={() => navigate("/users")}
-          className="fiokok  w-full rounded-lg border border-dpd-red bg-dpd-red px-6 py-3 text-left text-white text-shadow-md transition-all hover:bg-surface hover:text-dpd-red hover:text-shadow-none dark:hover:bg-white"
+          onClick={() => navigate("/admin/users")}
+          className="fiokok w-full rounded-lg border border-transparent bg-transparent px-6 py-3 text-left text-text transition-all hover:border-dpd-red hover:bg-surface hover:text-dpd-red hover:text-shadow-none dark:text-white dark:hover:bg-white dark:hover:text-dpd-red"
         >
           Fiókok
         </button>
         <button
           onClick={() => navigate("/admin/parking")}
-          className="parkolok w-full rounded-lg border border-transparent bg-transparent px-6 py-3 text-left text-text transition-all hover:border-dpd-red hover:bg-surface hover:text-dpd-red hover:text-shadow-none dark:text-white dark:hover:bg-white dark:hover:text-dpd-red"
+          className="parkolok w-full rounded-lg border border-dpd-red bg-dpd-red px-6 py-3 text-left text-white text-shadow-md transition-all hover:bg-surface hover:text-dpd-red hover:text-shadow-none dark:hover:bg-white"
         >
           Parkolók
         </button>
-        <button className="vendegek w-full rounded-lg border border-transparent bg-transparent px-6 py-3 text-left text-text transition-all hover:border-dpd-red hover:bg-surface hover:text-dpd-red hover:text-shadow-none dark:text-white dark:hover:bg-white dark:hover:text-dpd-red">
+        <button 
+          onClick={() => navigate("/admin/guests")}
+          className="vendegek w-full rounded-lg border border-transparent bg-transparent px-6 py-3 text-left text-text transition-all hover:border-dpd-red hover:bg-surface hover:text-dpd-red hover:text-shadow-none dark:text-white dark:hover:bg-white dark:hover:text-dpd-red"
+        >
           Vendégek
         </button>
       </div>
@@ -73,77 +77,7 @@ function Nav() {
   );
 }
 
-function Tablazat() {
-  const [modalOpen, setModalOpen] = useState(false);
 
-  const [arrowsUp, setArrowsUp] = useState<Record<string, boolean>>({});
-
-  const isDesktop = useMediaQuery("(min-width: 768px)");
-
-  const flipArrow = (key: string) =>
-    setArrowsUp((prev) => ({ ...prev, [key]: !prev[key] }));
-
-  return (
-    <div className="tablazat mt-6 flex flex-col gap-4 md:flex-row md:items-start">
-      <table className="w-full flex-1 min-w-0 border-separate border-spacing-0 text-left">
-        <thead>
-          <tr>
-            <th className="border-y border-border px-3 py-2 first:rounded-l-lg first:border-l last:rounded-r-lg last:border-r">
-              <div className="flex items-center gap-2">
-                <UserIcon className="h-4 w-4 shrink-0 text-text-muted" />
-                <span className="text-text">Fiók</span>
-                <button
-                  type="button"
-                  onClick={() => flipArrow("fiok")}
-                  aria-label="Fiók"
-                  className="cursor-pointer rounded p-1 text-text-muted transition-colors hover:text-dpd-red"
-                >
-                  <ArrowIcon
-                    className={`h-4 w-4 transition-transform ${arrowsUp["fiok"] ? "rotate-180" : ""}`}
-                  />
-                </button>
-              </div>
-            </th>
-            <th className="border-y border-border px-3 py-2 first:rounded-l-lg first:border-l last:rounded-r-lg last:border-r">
-              <div className="flex items-center gap-2">
-                <ParkingIcon className="h-4 w-4 shrink-0 text-text-muted" />
-                <span className="text-text">Parkolók</span>
-                <button
-                  type="button"
-                  onClick={() => flipArrow("parkolo")}
-                  aria-label="Parkoló"
-                  className="cursor-pointer rounded p-1 text-text-muted transition-colors hover:text-dpd-red"
-                >
-                  <ArrowIcon
-                    className={`h-4 w-4 transition-transform ${arrowsUp["parkolo"] ? "rotate-180" : ""}`}
-                  />
-                </button>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td colSpan={2} className="px-3 py-2">
-              ide jönnek az adatok
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      {isDesktop && (
-        <button
-          type="button"
-          onClick={() => setModalOpen(true)}
-          className="shrink-0 cursor-pointer rounded-lg border border-transparent text-white bg-dpd-red px-4 py-2 transition-all hover:border-dpd-red hover:bg-surface hover:text-dpd-red hover:text-shadow-none dark:text-white dark:hover:bg-white dark:hover:text-dpd-red"
-        >
-          Új fiók létrehozása
-        </button>
-      )}
-
-      {modalOpen && <UjFiokModal onClose={() => setModalOpen(false)} />}
-    </div>
-  );
-}
 
 function UjFiokModal({ onClose }: { onClose: () => void }) {
   // Escape closes the window
@@ -169,7 +103,7 @@ function UjFiokModal({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between">
           <h2 id="uj-fiok-title" className="text-2xl font-bold">
-            Új fiók létrehozása
+            Új parkoló létrehozása
           </h2>
           <button
             type="button"

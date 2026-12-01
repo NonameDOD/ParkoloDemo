@@ -8,7 +8,8 @@ import LandingLayout from "./layouts/LandingLayout";
 import AdminPage from "./pages/AdminPage";
 import AdminUsersPage from "./pages/AdminUsersPage";
 import AdminLayout from "./layouts/AdminLayout";
-import AdminParkolokPage from "./pages/AdminParkolokPage";
+import AdminParkolokPage from "./pages/AdminParkingPage";
+import AdminGuestPage from "./pages/AdminGuestPage";
 
 const router = createBrowserRouter([
   {
@@ -27,8 +28,9 @@ const router = createBrowserRouter([
     element: <AdminLayout />,  
     children: [
       { path: "/admin", element: <AdminPage/> },
-      { path: "/users", element: <AdminUsersPage/> },
-      { path: "/admin/parking", element: <AdminParkolokPage/> }
+      { path: "/admin/users", element: <AdminUsersPage/> },
+      { path: "/admin/parking", element: <AdminParkolokPage/> },
+      { path: "/admin/guests", element: <AdminGuestPage/> }
     ],
   },
 ]);

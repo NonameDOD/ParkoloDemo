@@ -1,4 +1,8 @@
+import { useNavigate } from "react-router";
+
 function LandingPage() {
+  const navigate = useNavigate();
+
   return (
     <article className="mx-auto flex w-full max-w-7xl flex-col items-center gap-6 px-4 text-text">
       {/* Top row: text on the left, image on the right */}
@@ -25,7 +29,9 @@ function LandingPage() {
       {/* Below: h2, then button */}
       <h2 className="text-center text-2xl font-bold text-text">Belépés</h2>
 
-      <button className="w-fit rounded-lg border border-dpd-red bg-dpd-red px-3 py-2 text-center font-bold text-white shadow-md shadow-black/25 transition-all hover:bg-surface hover:text-dpd-red hover:shadow-lg hover:shadow-black/25">
+      <button
+      onClick={() => navigate("/parkolok")}
+      className="w-fit rounded-lg border border-dpd-red bg-dpd-red px-3 py-2 text-center font-bold text-white shadow-md shadow-black/25 transition-all hover:bg-surface hover:text-dpd-red hover:shadow-lg hover:shadow-black/25">
         Login with Microsoft SSO
       </button>
     </article>

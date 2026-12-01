@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { DatePickerIcon } from "./svgIcons/Icons";
 
 const MONTHS = [
   "január",
@@ -47,7 +48,6 @@ function parseISO(value: string) {
 type DatePickerProps = {
   value: string; // "ÉÉÉÉ-HH-NN"
   onChange: (value: string) => void;
-  label?: string;
   name?: string;
   id?: string;
 };
@@ -55,7 +55,6 @@ type DatePickerProps = {
 export default function DatePicker({
   value,
   onChange,
-  label = "Válassz egy dátumot!",
   name = "datum",
   id,
 }: DatePickerProps) {
@@ -134,10 +133,6 @@ export default function DatePicker({
 
   return (
     <div>
-      <label htmlFor={inputId} className="mb-1 block text-sm text-text">
-        {label}
-      </label>
-
       <div ref={wrapperRef} className="relative">
         <input
           type="text"
@@ -151,92 +146,79 @@ export default function DatePicker({
           inputMode="numeric"
           autoComplete="off"
           required
-          className="w-full rounded-md border border-border bg-surface px-3 py-2 pr-11 text-text placeholder:text-text-muted"
+          className="w-full min-w-38 rounded-md border border-border bg-surface px-3 py-2 pr-11 text-text placeholder:text-text-muted"
         />
 
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          aria-label="Naptár megnyitása"
           aria-expanded={open}
           className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-dpd-red hover:text-dpd-dark-red"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="3" y="5" width="18" height="16" rx="2" />
-            <path d="M16 3v4M8 3v4M3 11h18" />
-          </svg>
+          <DatePickerIcon />
         </button>
 
         {open && (
-          <div className="absolute left-0 top-full z-10 mt-2 w-72 rounded-lg border border-border bg-surface p-3 text-text shadow-lg">
-            <div className="-mx-3 -mt-3 mb-2 flex items-center justify-between bg-dpd-red px-3 py-2 text-white">
-              <button
-                type="button"
-                onClick={() => changeMonth(-1)}
-                aria-label="Előző hónap"
-                className="rounded px-2 py-1 hover:bg-dpd-dark-red"
-              >
-                &#10094;
-              </button>
+          
+            <div className=" absolute left-0 top-full z-10 mt-2 w-72 rounded-lg border border-border bg-surface p-3 text-text shadow-lg">
+              <div className="-mx-3 -mt-3 mb-2 flex items-center justify-between bg-dpd-red px-3 py-2 text-white ">
+                <button
+                  type="button"
+                  onClick={() => changeMonth(-1)}
+                  aria-label="Előző hónap"
+                  className="rounded px-2 py-1 hover:bg-dpd-dark-red"
+                >
+                  &#10094;
+                </button>
 
-              <strong>
-                {view.year}. {MONTHS[view.month]}
-              </strong>
+                <strong>
+                  {view.year}. {MONTHS[view.month]}
+                </strong>
 
-              <button
-                type="button"
-                onClick={() => changeMonth(1)}
-                aria-label="Következő hónap"
-                className="rounded px-2 py-1 hover:bg-dpd-dark-red"
-              >
-                &#10095;
-              </button>
+                <button
+                  type="button"
+                  onClick={() => changeMonth(1)}
+                  aria-label="Következő hónap"
+                  className="rounded px-2 py-1 hover:bg-dpd-dark-red"
+                >
+                  &#10095;
+                </button>
+              </div>
+
+              <div className="grid grid-cols-7 text-center text-xs text-text-muted">
+                {WEEKDAYS.map((d) => (
+                  <span key={d} className="py-1">
+                    {d}
+                  </span>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-7 gap-1 text-center">
+                {cells.map((day, i) =>
+                  day === null ? (
+                    <span key={`empty-${i}`} />
+                  ) : (
+                    <button
+                      key={day}
+                      type="button"
+                      onClick={() => pickDay(day)}
+                      aria-label={`${view.year}. ${MONTHS[view.month]} ${day}.`}
+                      aria-pressed={isSelected(day)}
+                      className={
+                        "rounded py-1.5 text-sm " +
+                        (isSelected(day)
+                          ? "bg-dpd-red text-white"
+                          : isToday(day)
+                            ? "border border-dpd-red hover:bg-surface-alt"
+                            : "hover:bg-surface-alt")
+                      }
+                    >
+                      {day}
+                    </button>
+                  ),
+                )}
+              </div>
             </div>
-
-            <div className="grid grid-cols-7 text-center text-xs text-text-muted">
-              {WEEKDAYS.map((d) => (
-                <span key={d} className="py-1">
-                  {d}
-                </span>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-7 gap-1 text-center">
-              {cells.map((day, i) =>
-                day === null ? (
-                  <span key={`empty-${i}`} />
-                ) : (
-                  <button
-                    key={day}
-                    type="button"
-                    onClick={() => pickDay(day)}
-                    aria-label={`${view.year}. ${MONTHS[view.month]} ${day}.`}
-                    aria-pressed={isSelected(day)}
-                    className={
-                      "rounded py-1.5 text-sm " +
-                      (isSelected(day)
-                        ? "bg-dpd-red text-white"
-                        : isToday(day)
-                          ? "border border-dpd-red hover:bg-surface-alt"
-                          : "hover:bg-surface-alt")
-                    }
-                  >
-                    {day}
-                  </button>
-                ),
-              )}
-            </div>
-          </div>
         )}
       </div>
     </div>

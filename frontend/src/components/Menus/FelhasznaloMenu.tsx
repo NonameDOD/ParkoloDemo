@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect } from "react";
+import { useNavigate } from "react-router";
 
 export default function FelhasznaloMenu() {
+  const navigate = useNavigate();
+
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -25,7 +28,10 @@ export default function FelhasznaloMenu() {
   return (
     <header className="bg-surface  sticky top-0 z-30 flex items-center justify-between px-3 py-3 sm:px-4 sm:py-4">
       <img src="/logo.png" alt="Logo" className="h-9 w-auto sm:h-12" />
-
+      <button onClick={() => navigate("/admin")}
+             className="rounded-lg border border-dpd-red bg-dpd-red px-3 py-2 text-left text-white transition-colors hover:bg-white hover:text-dpd-red">
+              Admin felület
+            </button>
       <div className="relative" ref={menuRef}>
         <button onClick={() => setOpen((prev) => !prev)}>
           <img
@@ -56,7 +62,8 @@ export default function FelhasznaloMenu() {
                 />
               </span>
             </button>
-            <button className="rounded-lg border border-dpd-red bg-dpd-red px-3 py-2 text-left text-white transition-colors hover:bg-white hover:text-dpd-red">
+            <button onClick={() => navigate("/")}
+             className="rounded-lg border border-dpd-red bg-dpd-red px-3 py-2 text-left text-white transition-colors hover:bg-white hover:text-dpd-red">
               Kijelentkezés
             </button>
           </div>

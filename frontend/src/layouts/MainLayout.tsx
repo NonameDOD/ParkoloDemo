@@ -1,17 +1,17 @@
 import { Outlet } from "react-router";
-import FelhasznaloMenu from "../components/FalhasznaloMenu";
+import FelhasznaloMenu from "../components/Menus/FelhasznaloMenu";
 
 function MainLayout() {
   return (
-    <div className="Main">
-      {/* <header className="sticky top-0 z-30 flex items-center justify-between bg-dpd-warm-grey px-3 py-3 sm:px-4 sm:py-4">
-        <img src="/logo.png" alt="Logo" className="h-9 w-auto sm:h-12" />
+    <div className="Main flex h-dvh flex-col bg-surface text-text">
+      <FelhasznaloMenu />
 
-      </header> */}
-      <FelhasznaloMenu/>
-      <Outlet />
-      <footer className="bg-surface fixed inset-x-0 bottom-0 p-4 text-center">
-        <img src="/logo.png" alt="Logo" className="h-12 mx-auto" />
+      <main className="min-h-0 flex-1 overflow-y-auto">
+        <Outlet />
+      </main>
+
+      <footer className="shrink-0 bg-footer p-4">
+        <img src="/logo.png" alt="Logo" className="mx-auto h-12" />
       </footer>
     </div>
   );

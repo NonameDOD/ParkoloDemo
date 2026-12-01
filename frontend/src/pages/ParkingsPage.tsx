@@ -1,4 +1,4 @@
-import Parkolok from "../components/Parkolok";
+import Parkolok from "../components/Parkings";
 
 function ParkolokPage() {
   return (

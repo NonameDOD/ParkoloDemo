@@ -30,7 +30,7 @@ function LandingPage() {
       <h2 className="text-center text-2xl font-bold text-text">Belépés</h2>
 
       <button
-      onClick={() => navigate("/parkolok")}
+      onClick={() => navigate("/parking")}
       className="w-fit rounded-lg border border-dpd-red bg-dpd-red px-3 py-2 text-center font-bold text-white shadow-md shadow-black/25 transition-all hover:bg-surface hover:text-dpd-red hover:shadow-lg hover:shadow-black/25">
         Login with Microsoft SSO
       </button>

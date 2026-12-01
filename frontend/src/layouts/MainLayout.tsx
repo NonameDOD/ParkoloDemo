@@ -1,10 +1,10 @@
 import { Outlet } from "react-router";
-import FelhasznaloMenu from "../components/Menus/FelhasznaloMenu";
+import UserMenu from "../components/Menus/UserMenu";
 
 function MainLayout() {
   return (
     <div className="Main flex h-dvh flex-col bg-surface text-text">
-      <FelhasznaloMenu />
+      <UserMenu />
 
       <main className="min-h-0 flex-1 overflow-y-auto">
         <Outlet />

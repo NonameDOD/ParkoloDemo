@@ -4,46 +4,46 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { PARKOLOLISTA, type ParkoloTipus } from "../adat";
+import { PARKING_LIST, type ParkingType } from "../data";
 
-interface ParkoloContextValue {
-  parkoloLista: ParkoloTipus[];
-  setAllapot: (id: number, allapot: ParkoloTipus["allapot"]) => void;
+interface ParkingContextValue {
+  parkingList: ParkingType[];
+  setStatus: (id: number, status: ParkingType["status"]) => void;
 }
 
-export const ParkoloContext = createContext<ParkoloContextValue | undefined>(
+export const ParkingContext = createContext<ParkingContextValue | undefined>(
   undefined,
 );
 
-interface ParkoloProviderProps {
+interface ParkingProviderProps {
   children: ReactNode;
 }
 
-export function ParkoloProvider({ children }: ParkoloProviderProps) {
-  const [parkoloLista, setParkoloLista] =
-    useState<ParkoloTipus[]>(PARKOLOLISTA);
+export function ParkingProvider({ children }: ParkingProviderProps) {
+  const [parkingList, setParkingList] =
+    useState<ParkingType[]>(PARKING_LIST);
 
-  function setAllapot(id: number, allapot: ParkoloTipus["allapot"]) {
-    setParkoloLista((prevLista) =>
-      prevLista.map((parkolo) =>
-        parkolo.id === id ? { ...parkolo, allapot } : parkolo,
+  function setStatus(id: number, status: ParkingType["status"]) {
+    setParkingList((prevList) =>
+      prevList.map((parking) =>
+        parking.id === id ? { ...parking, status } : parking,
       ),
     );
   }
 
   return (
-    <ParkoloContext.Provider value={{ parkoloLista, setAllapot }}>
+    <ParkingContext.Provider value={{ parkingList, setStatus }}>
       {children}
-    </ParkoloContext.Provider>
+    </ParkingContext.Provider>
   );
 }
 
-export function useParkoloContext() {
-  const context = useContext(ParkoloContext);
+export function useParkingContext() {
+  const context = useContext(ParkingContext);
   if (context === undefined) {
-    throw new Error("Az App csak a ParkoloProvideren keresztül működtethető.");
+    throw new Error("The app can only be run through the ParkingProvider.");
   }
   return context;
 }
 
-export default ParkoloProvider;
+export default ParkingProvider;

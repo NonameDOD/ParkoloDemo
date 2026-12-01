@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import FelhasznaloMenu from "../components/Menus/FelhasznaloMenu";
+import UserMenu from "../components/Menus/UserMenu";
 import AdminMenu from "../components/Menus/AdminMenu";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 
@@ -9,7 +9,7 @@ function MainLayout() {
 
   return (
     <div className="Main flex h-dvh flex-col bg-surface text-text">
-      {isDesktop ? <FelhasznaloMenu /> : <AdminMenu />}
+      {isDesktop ? <UserMenu /> : <AdminMenu />}
 
       <main className="min-h-0 flex-1 overflow-y-auto">
         <Outlet />

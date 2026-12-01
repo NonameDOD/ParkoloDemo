@@ -12,10 +12,10 @@ const itemInactive =
 export default function AdminMenu() {
   const navigate = useNavigate();
 
-  const [open, setOpen] = useState(false); // profil menü
+  const [open, setOpen] = useState(false); // profile menu
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const [navOpen, setNavOpen] = useState(false); // nav leugró
+  const [navOpen, setNavOpen] = useState(false); // nav dropdown
   const navRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(NAV_ITEMS[0]);
 
@@ -43,12 +43,12 @@ export default function AdminMenu() {
 
   return (
     <header className="bg-surface sticky top-0 z-30 flex shrink-0 items-center justify-between px-3 py-3 sm:px-4 sm:py-4">
-      {/* Nav leugró ablak */}
+      {/* Nav dropdown */}
       <div className="relative" ref={navRef}>
         <button
           type="button"
           onClick={() => setNavOpen((prev) => !prev)}
-          aria-label="Menü megnyitása"
+          aria-label="Opening navigation menu"
           aria-haspopup="menu"
           aria-expanded={navOpen}
           className="rounded-lg border border-dpd-red bg-dpd-red p-2 text-white transition-colors hover:bg-surface hover:text-dpd-red"
@@ -90,12 +90,12 @@ export default function AdminMenu() {
         )}
       </div>
 
-      {/* Profil menü */}
+      {/* Profile menu */}
       <div className="relative" ref={menuRef}>
         <button onClick={() => setOpen((prev) => !prev)}>
           <img
             src="/profile.png"
-            alt="Profilkép"
+            alt="ProfilePicture"
             className="h-9 w-9 rounded-full object-cover sm:h-12 sm:w-12"
           />
         </button>
@@ -108,7 +108,7 @@ export default function AdminMenu() {
               onClick={() => setDark((prev) => !prev)}
               className="flex items-center justify-between rounded-lg px-3 py-2 text-left text-text hover:bg-surface-alt"
             >
-              Téma
+              Themes
               <span
                 className={`relative h-5 w-9 rounded-full transition-colors ${
                   dark ? "bg-dpd-red" : "bg-dpd-mid-grey"

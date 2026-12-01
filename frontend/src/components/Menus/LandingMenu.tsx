@@ -9,10 +9,10 @@ export default function LandingMenu() {
       <div className="relative">
         <button
           type="button"
-          onClick={() => navigate("/parkolok")}
+          onClick={() => navigate("/parking")}
           className="w-fit cursor-pointer rounded-lg border border-dpd-red bg-dpd-red px-3 py-2 text-center text-white shadow-md shadow-black/25 transition-all hover:bg-white hover:text-dpd-red hover:shadow-lg hover:shadow-black/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dpd-red"
         >
-          Login
+          Bejelentkezés
         </button>
       </div>
     </header>

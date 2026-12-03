@@ -1,0 +1,80 @@
+[33mcommit fb66d66be9e09873467f9b8b002dc09c7b72757a[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Fóti Dávid <foti.david@dpd.hu>
+Date:   Tue Dec 1 15:22:04 2026 +0100
+
+    Guest
+
+[33mcommit 91735c9421f971f35071f048f4482e648aed7adb[m
+Author: Fóti Dávid <foti.david@dpd.hu>
+Date:   Tue Dec 1 14:32:17 2026 +0100
+
+    átnevezések
+
+[33mcommit a364cbf9a94b62e93a4c935de7c9af9fedb80f80[m
+Author: Fóti Dávid <foti.david@dpd.hu>
+Date:   Tue Dec 1 11:33:46 2026 +0100
+
+    Admin és Iconok
+
+[33mcommit 6de6a8ed23dc4a83659b9513ac564eb2071985a4[m
+Author: Fóti Dávid <foti.david@dpd.hu>
+Date:   Mon Nov 30 15:17:25 2026 +0100
+
+    AdminPage
+
+[33mcommit 758cb2628ab81d9ee170130498d9d1ba28c49b35[m
+Author: Fóti Dávid <foti.david@dpd.hu>
+Date:   Mon Nov 30 11:03:05 2026 +0100
+
+    landingpage, adminpage
+
+[33mcommit 04f0f733d46378b648f39068546a415d44f3c337[m
+Author: Fóti Dávid Bálint <foti.david@akk.lan>
+Date:   Fri Nov 27 10:46:07 2026 +0100
+
+    route rewrite
+
+[33mcommit 36350eed368d73c025a6faceb47225f3dceb8c6e[m
+Merge: 078ac86 e2eebb8
+Author: Fóti Dávid Bálint <foti.david@akk.lan>
+Date:   Fri Nov 27 10:45:49 2026 +0100
+
+    route rewrite
+
+[33mcommit 078ac869484d2f9396a165a0a8f2c3e958eab4d9[m
+Author: Fóti Dávid Bálint <foti.david@akk.lan>
+Date:   Fri Nov 27 10:41:06 2026 +0100
+
+    route rewrite
+
+[33mcommit 2cfad404afb72194736bdc70a16353eb29a2a08a[m
+Author: Fóti Dávid Bálint <foti.david@akk.lan>
+Date:   Fri Nov 27 10:21:06 2026 +0100
+
+    gitconflict
+
+[33mcommit e2eebb8f59d3272bbaa34541ebed1ba4295cda43[m
+Author: Fóti Dávid <foti.david@dpd.hu>
+Date:   Tue Nov 24 14:52:28 2026 +0100
+
+    light/dark mode
+
+[33mcommit 0e948c9670a7baedd68ff8a77878f169063fa41f[m
+Author: Fóti Dávid <foti.david@dpd.hu>
+Date:   Tue Nov 24 11:16:53 2026 +0100
+
+    layout, pages rework
+    
+    Co-authored-by: BumbleVeee <BumbleVeee@users.noreply.github.com>
+
+[33mcommit e35567a622448f1a50bddd4645688b6e049a0da3[m
+Author: Fóti Dávid Bálint <foti.david@akk.lan>
+Date:   Fri Nov 20 12:01:20 2026 +0100
+
+    elso_ora
+
+[33mcommit 061daed394a69dae553d1895b75bc4f04f371cfb[m
+Author: Fóti Dávid Bálint <foti.david@akk.lan>
+Date:   Fri Nov 20 11:05:51 2026 +0100
+
+    first commit

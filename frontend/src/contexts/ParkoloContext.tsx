@@ -1,10 +1,13 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
 import { PARKING_LIST, type ParkingType } from "../data";
+
+const link = "http://127.0.0.1:8000/api/parkings/";
 
 interface ParkingContextValue {
   parkingList: ParkingType[];
@@ -22,6 +25,13 @@ interface ParkingProviderProps {
 export function ParkingProvider({ children }: ParkingProviderProps) {
   const [parkingList, setParkingList] =
     useState<ParkingType[]>(PARKING_LIST);
+
+  useEffect(()=>{
+    fetch(link)
+    .then(response => response.json())
+    .then(data => setParkingList(data));
+    console.log("Fetched parking data:", parkingList);
+  }, [])
 
   function setStatus(id: number, status: ParkingType["status"]) {
     setParkingList((prevList) =>

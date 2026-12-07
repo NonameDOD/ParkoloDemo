@@ -146,7 +146,7 @@ export default function DatePicker({
           inputMode="numeric"
           autoComplete="off"
           required
-          className="w-full min-w-38 rounded-md border border-border bg-surface px-3 py-2 pr-11 text-text placeholder:text-text-muted"
+          className="w-full min-w-38 rounded-md border border-border outline-none focus:border-dpd-surface bg-surface px-3 py-2 pr-11 text-text placeholder:text-text-muted"
         />
 
         <button

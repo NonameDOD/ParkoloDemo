@@ -1,0 +1,135 @@
+
+/* Search section */
+
+.admin-search-section {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-date-picker {
+  width: 100%;
+}
+
+/* Desktop search layout */
+
+@container (min-width: 768px) {
+  .admin-search-section {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .admin-date-picker {
+    width: 22.5rem;
+    flex-shrink: 0;
+  }
+}
+
+/* Parking table container */
+
+.admin-parking-table-section {
+  width: 100%;
+  margin-top: 0.625rem;
+  overflow-x: auto;
+}
+
+/* Parking table */
+
+.parking-table {
+  width: 100%;
+  min-width: 520px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.parking-table tbody::before {
+  content: "";
+  display: table-row;
+  height: 0.75rem;
+}
+
+/* Table headers */
+
+.parking-th {
+  width: 25%;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.parking-th-first {
+  border-left: 1px solid var(--color-border);
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.parking-th-last {
+  border-right: 1px solid var(--color-border);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* Header content */
+
+.parking-th-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+/* Rendszám - left */
+
+.parking-th-first .parking-th-content {
+  justify-content: flex-start;
+}
+
+/* Fiók and Parkoló - center */
+
+.parking-th-center .parking-th-content {
+  justify-content: center;
+}
+
+/* Státusz - right */
+
+.parking-th-last .parking-th-content {
+  justify-content: flex-end;
+}
+
+/* Sort buttons */
+
+.parking-th button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 200ms;
+}
+
+.parking-th button:hover {
+  color: var(--color-dpd-red);
+}
+
+.parking-th button svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 200ms;
+}
+
+.parking-th button svg.arrow-up {
+  transform: rotate(180deg);
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+  .admin-parking-table-section {
+    overflow-x: auto;
+  }
+}

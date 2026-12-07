@@ -42,7 +42,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
       role="search"
       className="flex w-full min-w-0 items-stretch gap-2 @xl:w-auto @xl:flex-1"
     >
-      <div className="flex min-w-0 flex-1 items-center rounded-lg border border-border bg-surface px-3 py-2 transition-colors focus-within:border-dpd-black">
+      <div className="flex min-w-0 flex-1 items-center rounded-lg border border-border bg-surface px-3 py-2 dark:focus-within:border-dpd-surface">
         <input
           type="text"
           value={query}

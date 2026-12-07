@@ -11,7 +11,7 @@ class ParkingController extends Controller
     // GET /api/parkings
     public function index()
     {
-        return Parking::all();
+        return Parking::with('user')->get();
     }
 
     // POST /api/parkings

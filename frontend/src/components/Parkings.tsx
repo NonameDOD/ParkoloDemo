@@ -1,4 +1,4 @@
-import { useParkingContext } from "../contexts/ParkoloContext";
+import { useParkingContext } from "../contexts/ParkingContext";
 import Parking from "./Parking";
 
 

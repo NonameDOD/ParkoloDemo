@@ -40,6 +40,7 @@
 .parking-table {
   width: 100%;
   min-width: 520px;
+  
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -70,6 +71,7 @@
 .parking-th-last {
   border-right: 1px solid var(--color-border);
   border-radius: 0 0.5rem 0.5rem 0;
+  
 }
 
 /* Header content */
@@ -101,16 +103,7 @@
 
 /* Sort buttons */
 
-.parking-th button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.25rem;
-  border-radius: 0.25rem;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition: color 200ms;
-}
+
 
 .parking-th button:hover {
   color: var(--color-dpd-red);

@@ -1,11 +1,11 @@
 import type { ParkingType } from "../data";
-import { useParkingContext } from "../contexts/ParkingContext";
 
-interface AdminParkingProps {
+export interface AdminParkingProps {
   parking: ParkingType;
 }
 
 function AdminParking({ parking }: AdminParkingProps) {
+  console.log("ez fut", parking);
   return (
     <tr className="group">
       <td className="text-left px-1 border-l border-y border-transparent rounded-l-lg group-hover:border-dpd-red">
@@ -28,7 +28,7 @@ function AdminParking({ parking }: AdminParkingProps) {
 
       <td className="text-right border-r border-y border-transparent rounded-r-lg group-hover:border-dpd-red">
         <button className="py-2 w-36 transition-colors hover:text-dpd-red">
-          {parking.status === "occupied" ? "Foglalt" : "Szabad"}
+          {parking.status }
         </button>
       </td>
     </tr>

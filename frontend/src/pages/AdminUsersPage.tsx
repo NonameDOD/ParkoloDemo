@@ -11,6 +11,8 @@ import { useNavigate } from "react-router";
 
 import "../style/AdminShared.css";
 import "../style/AdminUsersPage.css";
+import AdminUsers from "../components/AdminUsers.tsx";
+import { useParkingContext } from "../contexts/ParkingContext.tsx";
 
 function AdminUsersPage() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -32,9 +34,7 @@ function AdminUsersPage() {
             </button>
           )}
 
-          {modalOpen && (
-            <UjFiokModal onClose={() => setModalOpen(false)} />
-          )}
+          {modalOpen && <UjFiokModal onClose={() => setModalOpen(false)} />}
 
           <div className="admin-users-search">
             <SearchBar />
@@ -53,10 +53,7 @@ function Nav() {
   return (
     <div className="admin-nav">
       <div className="admin-nav-list">
-        <button
-          onClick={() => navigate("/admin")}
-          className="admin-nav-button"
-        >
+        <button onClick={() => navigate("/admin")} className="admin-nav-button">
           Foglalások
         </button>
 
@@ -86,84 +83,68 @@ function Nav() {
 }
 
 function Tablazat() {
-  const [modalOpen, setModalOpen] = useState(false);
   const [arrowsUp, setArrowsUp] = useState<Record<string, boolean>>({});
   const isDesktop = useMediaQuery("(min-width: 768px)");
+  const { setSort, sortBy, sortAscending } = useParkingContext();
+  const [modalOpen, setModalOpen] = useState(false);
 
   const flipArrow = (key: string) =>
     setArrowsUp((prev) => ({ ...prev, [key]: !prev[key] }));
 
   return (
-    <div className="admin-users-table-section">
-      <table className="admin-table">
+    <div className="admin-parking-table-section">
+      <table className="parking-table">
         <thead>
           <tr>
-            <th className="admin-table-header">
-              <div className="admin-table-header-content">
-                <UserIcon className="admin-table-icon" />
-
-                <span className="admin-table-title">Fiók</span>
-
+            <th className="user-th user-th-first">
+              <div className="parking-th-content">
+                <UserIcon className="h-4 w-4" />
+                {isDesktop && <span>Fiók</span>}
                 <button
-                  type="button"
-                  onClick={() => flipArrow("fiok")}
-                  aria-label="Fiók rendezése"
-                  className="admin-sort-button"
+                  onClick={() => {
+                    flipArrow("fiok");
+                    setSort("name");
+                  }}
                 >
-                  <ArrowIcon
-                    className={`admin-sort-arrow ${
-                      arrowsUp["fiok"] ? "admin-sort-arrow-up" : ""
-                    }`}
-                  />
+                  <ArrowIcon className={arrowsUp["fiok"] ? "arrow-up" : ""} />
                 </button>
               </div>
             </th>
 
-            <th className="admin-table-header">
-              <div className="admin-table-header-content">
-                <ParkingIcon className="admin-table-icon" />
-
-                <span className="admin-table-title">Parkolók</span>
-
+            <th className="user-th user-th-center">
+              <div className="parking-th-content">
+                <ParkingIcon className="h-4 w-4" />
+                {isDesktop && <span>Parkoló</span>}
                 <button
-                  type="button"
-                  onClick={() => flipArrow("parkolo")}
-                  aria-label="Parkoló rendezése"
-                  className="admin-sort-button"
+                  onClick={() => {
+                    flipArrow("parkolo");
+                    setSort("parking_space");
+                  }}
                 >
                   <ArrowIcon
-                    className={`admin-sort-arrow ${
-                      arrowsUp["parkolo"] ? "admin-sort-arrow-up" : ""
-                    }`}
+                    className={arrowsUp["parkolo"] ? "arrow-up" : ""}
                   />
                 </button>
               </div>
+            </th>
+            <th className="user-th user-th-center"></th>
+            <th className="user-th user-th-last">
+              {isDesktop && (
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(true)}
+                  className="admin-users-create-button"
+                >
+                  Új fiók létrehozása
+                </button>
+              )}
             </th>
           </tr>
         </thead>
 
-        <tbody>
-          <tr>
-            <td colSpan={2} className="admin-users-empty-cell">
-              ide jönnek az adatok
-            </td>
-          </tr>
-        </tbody>
+        <AdminUsers />
       </table>
-
-      {isDesktop && (
-        <button
-          type="button"
-          onClick={() => setModalOpen(true)}
-          className="admin-users-create-button"
-        >
-          Új fiók létrehozása
-        </button>
-      )}
-
-      {modalOpen && (
-        <UjFiokModal onClose={() => setModalOpen(false)} />
-      )}
+      {modalOpen && <UjFiokModal onClose={() => setModalOpen(false)} />}
     </div>
   );
 }
@@ -180,10 +161,7 @@ function UjFiokModal({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   return createPortal(
-    <div
-      className="admin-modal-overlay"
-      onMouseDown={onClose}
-    >
+    <div className="admin-modal-overlay" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
@@ -209,26 +187,17 @@ function UjFiokModal({ onClose }: { onClose: () => void }) {
         <div className="admin-modal-fields">
           <label className="admin-modal-label">
             <span>Név</span>
-            <input
-              type="text"
-              className="admin-modal-input"
-            />
+            <input type="text" className="admin-modal-input" />
           </label>
 
           <label className="admin-modal-label">
             <span>Rendszám</span>
-            <input
-              type="text"
-              className="admin-modal-input"
-            />
+            <input type="text" className="admin-modal-input" />
           </label>
 
           <label className="admin-modal-label">
             <span>E-mail</span>
-            <input
-              type="email"
-              className="admin-modal-input"
-            />
+            <input type="email" className="admin-modal-input" />
           </label>
         </div>
 
@@ -241,10 +210,7 @@ function UjFiokModal({ onClose }: { onClose: () => void }) {
             Mégse
           </button>
 
-          <button
-            type="button"
-            className="admin-modal-submit"
-          >
+          <button type="button" className="admin-modal-submit">
             Létrehozás
           </button>
         </div>
